@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fate-gold: #d4af37;
+  --fate-red: #c41e3a;
+  --fate-bg: #0a0a1a;
+  --fate-text: #e8e0d0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans SC', 'PingFang SC', -apple-system, sans-serif;
+  background-color: var(--fate-bg);
+  color: var(--fate-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* 中国风装饰 - 八卦背景 */
+.bagua-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.bagua-bg::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(196, 30, 58, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 金色边框卡片 */
+.fate-card {
+  background: linear-gradient(145deg, rgba(20, 20, 45, 0.9), rgba(15, 15, 35, 0.95));
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(212, 175, 55, 0.1);
+  transition: all 0.3s ease;
+}
+
+.fate-card:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow:
+    0 6px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(212, 175, 55, 0.15);
+}
+
+/* 回字纹边框 */
+.huiborder {
+  position: relative;
+}
+
+.huiborder::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* 金色渐变文字 */
+.golden-text {
+  background: linear-gradient(135deg, #e8d48b, #d4af37, #c9a227);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 红色强调按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, #c41e3a, #a01828);
+  color: white;
+  font-weight: 500;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #d42a48, #c41e3a);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(196, 30, 58, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* 金色按钮 */
+.btn-gold {
+  background: linear-gradient(135deg, #d4af37, #b8962e);
+  color: #0a0a1a;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #e8d48b, #d4af37);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+  transform: translateY(-1px);
+}
+
+/* 输入框样式 */
+.fate-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(10, 10, 26, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 8px;
+  color: #e8e0d0;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+  appearance: none;
+}
+
+.fate-input:focus {
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.15);
+}
+
+.fate-input::placeholder {
+  color: #5a5648;
+}
+
+/* 选择框样式 */
+.fate-select {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(10, 10, 26, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 8px;
+  color: #e8e0d0;
+  font-size: 16px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23d4af37' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: all 0.3s ease;
+}
+
+.fate-select:focus {
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.15);
+}
+
+/* 四柱展示 */
+.pillar-item {
+  text-align: center;
+  padding: 14px 10px;
+  background: linear-gradient(180deg, rgba(25, 25, 55, 0.8), rgba(15, 15, 38, 0.85));
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 10px;
+  min-width: 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pillar-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--fate-gold), transparent);
+  opacity: 0.5;
+}
+
+.pillar-stem {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  display: block;
+}
+
+.pillar-branch {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 2px;
+  display: block;
+}
+
+.pillar-hidden {
+  font-size: 11px;
+  color: #9a9080;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+
+.pillar-label {
+  font-size: 11px;
+  color: #7a7060;
+  margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+
+/* 模糊遮罩（付费墙） */
+.blur-mask {
+  filter: blur(8px);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* 动画 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 12px rgba(212, 175, 55, 0.2); }
+  50% { box-shadow: 0 0 24px rgba(212, 175, 55, 0.4); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* 分隔线 */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+  margin: 16px 0;
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 12px;
+  border-radius: 9999px;
+  letter-spacing: 1px;
+}
+
+.tag-gold {
+  background: rgba(212, 175, 55, 0.15);
+  color: #d4af37;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.tag-red {
+  background: rgba(196, 30, 58, 0.15);
+  color: #e85070;
+  border: 1px solid rgba(196, 30, 58, 0.25);
+}
+
+.tag-blue {
+  background: rgba(80, 120, 200, 0.15);
+  color: #7898e8;
+  border: 1px solid rgba(80, 120, 200, 0.25);
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.35);
+}
+
+/* 移动端安全区域适配 */
+@supports (padding-top: env(safe-area-inset-top)) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
