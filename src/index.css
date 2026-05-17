@@ -332,3 +332,64 @@ body {
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
+
+/* ================================================================ */
+/*  命盘演算遮罩动画                                                  */
+/* ================================================================ */
+
+/* 太极旋转 — 8s 一圈匀速 */
+@keyframes taiji-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 光晕脉冲 — scale + opacity 呼吸 */
+@keyframes aura-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.35;
+  }
+}
+
+/* 进度点脉冲 */
+@keyframes dot-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(212, 175, 55, 0);
+  }
+}
+
+/* 文案淡入淡出 */
+@keyframes message-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 动画工具类 */
+.animate-taiji-spin {
+  animation: taiji-spin 8s linear infinite;
+}
+
+.animate-aura-pulse {
+  animation: aura-pulse 2.5s ease-in-out infinite;
+}
+
+.animate-dot-pulse {
+  animation: dot-pulse 1.6s ease-in-out infinite;
+}
+
+.animate-message-fade-in {
+  animation: message-fade-in 300ms ease-out forwards;
+}

@@ -6,7 +6,7 @@ import PaySuccessPage from './pages/PaySuccessPage';
 
 const App: React.FC = () => {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/suanming">
       <div className="min-h-screen bg-fate-bg font-sans text-fate-text">
         <Routes>
           <Route path="/" element={<HomePage />} />

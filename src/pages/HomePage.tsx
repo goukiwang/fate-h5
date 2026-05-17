@@ -6,6 +6,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import InputForm from '../components/InputForm';
+import CalculatingOverlay from '../components/CalculatingOverlay';
 import { useFateCalc } from '../hooks/useFateCalc';
 
 import type { FormData } from '../types/fate';
@@ -36,6 +37,9 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bagua-bg">
+      {/* 命盘演算全屏遮罩 */}
+      <CalculatingOverlay visible={loading} />
+
       {/* 头部 */}
       <header className="pt-8 pb-4 text-center relative z-10">
         <div className="mb-4">
